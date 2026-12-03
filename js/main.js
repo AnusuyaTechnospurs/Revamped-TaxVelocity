@@ -4,7 +4,6 @@ const root = document.documentElement;
 const themeToggle = document.querySelector(".theme-toggle");
 const navigation = document.querySelector(".navigation");
 const menuToggle = document.querySelector(".menu-toggle");
-const dropdowns = [...navigation.querySelectorAll("details")];
 
 function applyTheme(theme) {
   root.dataset.theme = theme;
@@ -31,19 +30,10 @@ function setMenu(open) {
   navigation.classList.toggle("is-open", open);
   menuToggle.setAttribute("aria-expanded", String(open));
   menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
-  if (!open) dropdowns.forEach(dropdown => { dropdown.open = false; });
 }
 
 menuToggle.addEventListener("click", () => {
   setMenu(menuToggle.getAttribute("aria-expanded") === "false");
-});
-
-dropdowns.forEach(dropdown => {
-  dropdown.addEventListener("toggle", () => {
-    if (dropdown.open) {
-      dropdowns.filter(other => other !== dropdown).forEach(other => { other.open = false; });
-    }
-  });
 });
 
 const compactLayout = matchMedia("(max-width: 850px)");
@@ -121,8 +111,9 @@ observeScrollMotion([...metricCounters.keys()], entries => {
 
 const comparison = document.querySelector(".comparison");
 observeScrollMotion([comparison], ([entry]) => {
-  comparison.classList.toggle("is-in-view", entry.intersectionRatio >= .15);
-}, { threshold: .15 });
+  if (entry.intersectionRatio >= .35) comparison.classList.add("is-in-view");
+  else if (entry.intersectionRatio < .03) comparison.classList.remove("is-in-view");
+}, { threshold: [.03, .35] });
 
 const pilotChecklistItems = [...document.querySelectorAll("#pilot .check-list li")];
 observeScrollMotion(pilotChecklistItems, entries => {
@@ -152,28 +143,6 @@ observeScrollMotion(formCards, entries => {
     else if (intersectionRatio < .03) target.classList.remove("is-revealing");
   });
 }, { threshold: [.03, .25] });
-
-const questions = {
-  upload: {
-    title: "What documents can I upload?",
-    answer: "The workflow shown on this page includes W-2s, 1099s, and Schedule K-1s. Explore supported forms or discuss your firm’s document types during a demo.",
-  },
-  validation: {
-    title: "How does validation work?",
-    answer: "Tax Velocity shows confidence scores for extracted fields and flags differences for review. A CPA can compare the values against the source documents, make adjustments, and record decisions.",
-  },
-  workflow: {
-    title: "What does the CPA workflow look like?",
-    answer: "The agent prepares a draft return from your inputs. A CPA checks line items and flagged differences, records any changes, then signs off with a review history.",
-  }
-};
-
-function makeLink(label, href) {
-  const link = document.createElement("a");
-  link.textContent = label;
-  link.href = href;
-  return link;
-}
 
 const features = {
   intelligence: {
@@ -387,7 +356,7 @@ function setupSlideCarousel(carousel, track, slides, itemLabel, interval, { paus
     return button;
   });
 
-  function showSlide(index) {
+  function showSlide(index, direction = Math.sign(index - current)) {
     const previous = slides[current];
     const changed = current !== index;
     current = index;
@@ -399,7 +368,7 @@ function setupSlideCarousel(carousel, track, slides, itemLabel, interval, { paus
     });
     if (changed && !reducedMotion.matches) {
       const next = slides[index];
-      if (transition) transition(track, previous, next);
+      if (transition) transition(track, previous, next, direction);
       else next.animate([{ opacity: .45 }, { opacity: 1 }], { duration: 280, easing: "ease-out" });
     }
   }
@@ -409,7 +378,7 @@ function setupSlideCarousel(carousel, track, slides, itemLabel, interval, { paus
     if (!direction || !buttons.includes(event.target)) return;
     event.preventDefault();
     const next = (current + direction + slides.length) % slides.length;
-    showSlide(next);
+    showSlide(next, direction);
     buttons[next].focus();
   });
   controls.replaceChildren(...buttons);
@@ -417,7 +386,7 @@ function setupSlideCarousel(carousel, track, slides, itemLabel, interval, { paus
   showSlide(current);
   if (slides.length > 1) {
     const interactionRegion = pauseOnCardHover ? carousel : controls;
-    setupAutoplay(carousel, () => showSlide((current + 1) % slides.length), interval, interactionRegion, initialDelay);
+    setupAutoplay(carousel, () => showSlide((current + 1) % slides.length, 1), interval, interactionRegion, initialDelay);
   }
 }
 
@@ -429,27 +398,24 @@ document.querySelectorAll("[data-preview-carousel]").forEach(carousel => {
   setupSlideCarousel(carousel, media, slides, "Image", 3000, { pauseOnCardHover: false });
 });
 
-function animateReviewChange(track, previous, next) {
+function slideReviews(track, previous, next, direction) {
   track.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
-  const fadeOutTime = 180;
+  const timing = { duration: 660, easing: "cubic-bezier(.4, 0, .2, 1)" };
   previous.animate([
-    { visibility: "visible", opacity: 1 },
-    { visibility: "visible", opacity: 0 }
-  ], { duration: fadeOutTime, easing: "ease-in" });
-
-  [...next.children].forEach((card, index) => {
-    card.animate([
-      { opacity: 0, transform: "translateY(8px)" },
-      { opacity: 1, transform: "translateY(0)" }
-    ], { delay: fadeOutTime + index * 100, duration: 320, easing: "ease-out", fill: "backwards" });
-  });
+    { visibility: "visible", transform: "translateX(0)" },
+    { visibility: "visible", transform: `translateX(${-direction * 100}%)` }
+  ], timing);
+  next.animate([
+    { transform: `translateX(${direction * 100}%)` },
+    { transform: "translateX(0)" }
+  ], timing);
 }
 
 const testimonialPages = document.querySelector("#testimonial-pages");
 setupSlideCarousel(testimonialPages.parentElement, testimonialPages, [...testimonialPages.children], "Review page", 3000, {
   pauseOnCardHover: false,
   initialDelay: 1000,
-  transition: animateReviewChange
+  transition: slideReviews
 });
 
 const logoViewport = document.querySelector("#stack-carousel");
@@ -531,13 +497,6 @@ const dialogTitle = document.querySelector("#dialog-title");
 const dialogContent = document.querySelector("#dialog-content");
 const dialogClose = document.querySelector(".dialog-close");
 
-const info = {
-  pricing: ["Pricing", "Contact Tax Velocity to discuss pricing based on your firm’s return volume, software, and workflow needs.", "Request pricing", "mailto:sales@taxvelocity.ai?subject=Tax%20Velocity%20pricing"],
-  security: ["Security & Data Protection", "Contact Tax Velocity for security documentation and answers to questions about data handling.", "Request security information", "mailto:support@taxvelocity.ai?subject=Tax%20Velocity%20security"],
-  privacy: ["Privacy Notice", "For the current privacy notice or questions about how Tax Velocity uses your information, contact the support team.", "Request the Privacy Notice", "mailto:support@taxvelocity.ai?subject=Tax%20Velocity%20privacy"],
-  terms: ["Terms & Conditions", "Contact the Tax Velocity support team for the current terms and conditions.", "Request the terms", "mailto:support@taxvelocity.ai?subject=Tax%20Velocity%20terms"]
-};
-
 function showDialog(title, ...content) {
   dialogTitle.textContent = title;
   dialogContent.replaceChildren(...content);
@@ -545,47 +504,19 @@ function showDialog(title, ...content) {
   dialogClose.focus();
 }
 
-function openFaq() {
-  const entries = Object.values(questions).map(entry => {
-    const details = document.createElement("details");
-    const summary = document.createElement("summary");
-    const text = document.createElement("p");
-    summary.textContent = entry.title;
-    text.textContent = entry.answer;
-    details.append(summary, text);
-    return details;
-  });
-  showDialog("Frequently Asked Questions", ...entries);
-}
-
 document.addEventListener("click", event => {
-  const control = event.target.closest("[data-dialog], [data-image]");
+  const control = event.target.closest("[data-image]");
   if (control) {
-    if (control.tagName === "A" && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
-    event.preventDefault();
-    const key = control.dataset.dialog;
-    if (control.dataset.image) {
-      const preview = document.getElementById(control.dataset.media).cloneNode(true);
-      preview.removeAttribute("id");
-      const slide = preview.querySelector(":scope > :is(img, [data-preview-slide]):not([hidden])");
-      if (slide) {
-        if (slide.tagName === "IMG") slide.loading = "eager";
-        preview.replaceChildren(slide);
-      }
-      showDialog(control.dataset.image, preview);
-    } else if (key === "faq") {
-      openFaq();
-    } else {
-      const [title, description, label, href] = info[key];
-      const text = document.createElement("p");
-      const link = makeLink(label, href);
-      text.textContent = description;
-      link.className = "button";
-      showDialog(title, text, link);
+    const preview = document.getElementById(control.dataset.media).cloneNode(true);
+    preview.removeAttribute("id");
+    const slide = preview.querySelector(":scope > :is(img, [data-preview-slide]):not([hidden])");
+    if (slide) {
+      if (slide.tagName === "IMG") slide.loading = "eager";
+      preview.replaceChildren(slide);
     }
+    showDialog(control.dataset.image, preview);
   }
-  const header = event.target.closest(".site-header");
-  if (!header || event.target.closest(".navigation a")) setMenu(false);
+  if (!event.target.closest(".site-header") || event.target.closest(".site-header a")) setMenu(false);
 });
 
 dialogClose.addEventListener("click", () => dialog.close());
@@ -594,11 +525,7 @@ dialog.addEventListener("click", event => {
 });
 document.addEventListener("keydown", event => {
   if (event.key !== "Escape" || dialog.open || event.defaultPrevented) return;
-  const openDropdown = dropdowns.find(dropdown => dropdown.open);
-  if (openDropdown) {
-    openDropdown.open = false;
-    openDropdown.querySelector("summary").focus();
-  } else if (navigation.classList.contains("is-open")) {
+  if (navigation.classList.contains("is-open")) {
     setMenu(false);
     menuToggle.focus();
   }

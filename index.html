@@ -6,8 +6,8 @@
   <meta name="description" content="See how Tax Velocity brings automated tax preparation and professional review into one connected workflow.">
   <title>Tax Velocity | AI-Powered Tax Preparation &amp; Review</title>
   <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=20261203-58">
-  <script src="js/main.js?v=20261203-45" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=20261203-62">
+  <script src="js/main.js?v=20261203-47" defer></script>
 </head>
 <body>
 
@@ -18,16 +18,10 @@
     </a>
     <button class="icon-button menu-toggle" type="button" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#icon-menu"/></svg></button>
     <nav id="navigation" class="navigation" aria-label="Main navigation">
-      <details class="nav-dropdown">
-        <summary>Product <svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#icon-down"/></svg></summary>
-        <div class="dropdown-panel"><a href="#platform">Product overview</a><a href="#workflow">How it works</a><a href="#product-tour">Live demo</a></div>
-      </details>
-      <details class="nav-dropdown">
-        <summary>Solutions <svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#icon-down"/></svg></summary>
-        <div class="dropdown-panel"><a href="#compatibility">Supported returns</a><a href="#security">Security</a><a href="#pilot">Founding firms pilot</a></div>
-      </details>
-      <a href="#resources">Resources</a>
-      <a href="#demo" data-dialog="pricing">Pricing</a>
+      <button class="nav-dropdown" type="button" disabled>Products <svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#icon-down"/></svg></button>
+      <button class="nav-dropdown" type="button" disabled>Solutions <svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#icon-down"/></svg></button>
+      <span>Pricing</span>
+      <span>Company</span>
     </nav>
     <div class="header-actions">
       <a class="button button-small" href="#demo">Book a Demo</a>
@@ -207,7 +201,7 @@
                   <img class="comparison-arrow" src="assets/images/rightwards_arrow.png" alt="" width="64" height="64" loading="lazy">
                 </td>
                 <td>
-                  <div class="comparison-result"><img src="assets/images/with_tax_velocity.png" alt="" width="32" height="32" loading="lazy"><span>Intelligent data extraction.</span></div>
+                  <div class="comparison-result"><svg class="comparison-check" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13.5"/><path d="m10.5 16 3.5 3.5 7.5-8" pathLength="1"/></svg><span>Intelligent data extraction.</span></div>
                 </td>
               </tr>
               <tr>
@@ -219,7 +213,7 @@
                   <img class="comparison-arrow" src="assets/images/rightwards_arrow.png" alt="" width="64" height="64" loading="lazy">
                 </td>
                 <td>
-                  <div class="comparison-result"><img src="assets/images/with_tax_velocity.png" alt="" width="32" height="32" loading="lazy"><span>Consistent validation.</span></div>
+                  <div class="comparison-result"><svg class="comparison-check" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13.5"/><path d="m10.5 16 3.5 3.5 7.5-8" pathLength="1"/></svg><span>Consistent validation.</span></div>
                 </td>
               </tr>
               <tr>
@@ -231,7 +225,7 @@
                   <img class="comparison-arrow" src="assets/images/rightwards_arrow.png" alt="" width="64" height="64" loading="lazy">
                 </td>
                 <td>
-                  <div class="comparison-result"><img src="assets/images/with_tax_velocity.png" alt="" width="32" height="32" loading="lazy"><span>Organized and accessible documents.</span></div>
+                  <div class="comparison-result"><svg class="comparison-check" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13.5"/><path d="m10.5 16 3.5 3.5 7.5-8" pathLength="1"/></svg><span>Organized and accessible documents.</span></div>
                 </td>
               </tr>
               <tr>
@@ -243,7 +237,7 @@
                   <img class="comparison-arrow" src="assets/images/rightwards_arrow.png" alt="" width="64" height="64" loading="lazy">
                 </td>
                 <td>
-                  <div class="comparison-result"><img src="assets/images/with_tax_velocity.png" alt="" width="32" height="32" loading="lazy"><span>Clearer, connected workflows.</span></div>
+                  <div class="comparison-result"><svg class="comparison-check" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13.5"/><path d="m10.5 16 3.5 3.5 7.5-8" pathLength="1"/></svg><span>Clearer, connected workflows.</span></div>
                 </td>
               </tr>
             </tbody>
@@ -322,7 +316,7 @@
         <div class="security-row">
           <span class="security-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg?v=20261201#icon-lock"/></svg></span>
           <div class="security-title"><p class="eyebrow">Security &amp; Data Protection</p><h2 id="security-heading">Enterprise-grade<br> security for your tax data</h2></div>
-          <a class="button" href="mailto:support@taxvelocity.ai?subject=Tax%20Velocity%20security" data-dialog="security">Explore Security</a>
+          <a class="button" href="mailto:support@taxvelocity.ai?subject=Tax%20Velocity%20security">Explore Security</a>
         </div>
         <ul class="partner-logos" role="list" aria-label="Partner and standards marks">
           <li><img src="assets/images/sage-partner.png" alt="Sage Partner" width="180" height="100" loading="lazy"></li>
@@ -485,7 +479,7 @@
           </div>
           <img class="demo-media" src="assets/images/financial_documents.png" alt="Tax documents, coffee cups, and a laptop on a desk" width="499" height="398" loading="lazy">
         </div>
-        <p class="privacy-note">Privacy note: We use your information to respond to your request and arrange a product demonstration. Please do not send taxpayer information or client tax documents when requesting a demo. <a href="mailto:support@taxvelocity.ai?subject=Privacy%20notice" data-dialog="privacy">Review the Privacy Notice.</a></p>
+        <p class="privacy-note">Privacy note: We use your information to respond to your request and arrange a product demonstration. Please do not send taxpayer information or client tax documents when requesting a demo.</p>
       </div>
     </section>
   </main>
@@ -494,11 +488,22 @@
     <div class="wrap">
       <div class="footer-grid">
         <div><h2>Tax Velocity</h2><p>A more efficient approach to tax preparation and review.</p></div>
-        <nav aria-label="Quick links"><h3>Quick Links</h3><a href="#workflow">How It Works</a><a href="#compatibility">Compatibility</a><a href="#security">Security</a><a href="#faq" data-dialog="faq">FAQs</a><a href="#demo">Book a Demo</a></nav>
-        <nav aria-label="Legal"><h3>Legal</h3><a href="mailto:support@taxvelocity.ai?subject=Privacy%20policy" data-dialog="privacy">Privacy Policy</a><a href="mailto:support@taxvelocity.ai?subject=Terms%20and%20conditions" data-dialog="terms">Terms &amp; Conditions</a><a href="#security">Security</a></nav>
-        <div><h3>Contact</h3><a href="mailto:sales@taxvelocity.ai">sales@taxvelocity.ai</a><a href="mailto:support@taxvelocity.ai">support@taxvelocity.ai</a></div>
+        <nav aria-label="Quick links">
+          <h3>Quick Links</h3>
+          <a href="#workflow">How It Works</a>
+          <a href="#compatibility">Compatibility</a>
+          <a href="#security">Security</a>
+          <span>FAQs</span>
+          <a href="#demo">Book a Demo</a>
+        </nav>
+        <nav aria-label="Legal">
+          <h3>Legal</h3>
+          <span>Privacy Policy</span>
+          <span>Terms &amp; Conditions</span>
+          <a href="#security">Security</a>
+        </nav>
+        <div class="footer-contact"><h3>Contact</h3><span>sales@taxvelocity.ai</span><span>support@taxvelocity.ai</span></div>
       </div>
-      <noscript><div id="faq"><h3>FAQs</h3><p>See <a href="#compatibility">supported forms</a> and learn <a href="#workflow">how review works</a>.</p></div></noscript>
       <p class="copyright">© 2027 Tax Velocity. All rights reserved.</p>
     </div>
   </footer>
