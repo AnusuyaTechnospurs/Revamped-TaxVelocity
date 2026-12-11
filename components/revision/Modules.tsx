@@ -1,14 +1,58 @@
 "use client";
 
-import { useState } from "react";
-import { Icon } from "@/components/ui";
+import { useEffect, useRef, useState } from "react";
 import { modules } from "@/data/reference-content";
 import { CheckList, SectionHeading } from "./ui";
 
+const slideInterval = 3000;
+
 export function Modules() {
-  const [index, setIndex] = useState(0);
+  const [{ index, animate, manual }, setSelection] = useState({ index: 0, animate: false, manual: false });
+  const panelRef = useRef<HTMLElement>(null);
+  const restartRotation = useRef<() => void>(() => {});
+
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!panel || !("IntersectionObserver" in window)) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    let timer: number | undefined;
+
+    function schedule() {
+      window.clearTimeout(timer);
+      if (!visible || reducedMotion.matches || document.hidden) return;
+      timer = window.setTimeout(() => {
+        setSelection(current => ({ index: (current.index + 1) % modules.length, animate: true, manual: false }));
+        schedule();
+      }, slideInterval);
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= 0.2;
+      schedule();
+    }, { threshold: 0.2 });
+    observer.observe(panel);
+    reducedMotion.addEventListener("change", schedule);
+    document.addEventListener("visibilitychange", schedule);
+    restartRotation.current = schedule;
+
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(timer);
+      reducedMotion.removeEventListener("change", schedule);
+      document.removeEventListener("visibilitychange", schedule);
+    };
+  }, []);
+
+  function selectModule(position: number) {
+    setSelection(current => position === current.index ? current : { index: position, animate: true, manual: true });
+    restartRotation.current();
+  }
   const active = modules[index];
   const number = String(index + 1).padStart(2, "0");
+  const { artwork } = active;
+  const artworkScale = artwork.width / (artwork.width - artwork.leftInset);
 
   return <section className="section platform-modules" id="platform">
     <div className="wrap">
@@ -16,32 +60,20 @@ export function Modules() {
       <div className="module-select" role="group" aria-label="Platform modules">
         {modules.map((item, position) => (
           <button type="button" key={item.short} aria-pressed={position === index} aria-controls="module-panel"
-            onClick={() => setIndex(position)}>
+            onClick={() => selectModule(position)}>
             <small>{String(position + 1).padStart(2, "0")}</small>{item.short}
           </button>
         ))}
       </div>
-      <article className="module-panel" id="module-panel" aria-live="polite">
-        <div className="module-copy">
+      <article ref={panelRef} className={`module-panel${animate ? " is-sliding" : ""}`} id="module-panel" aria-live={manual ? "polite" : "off"}>
+        <div key={`copy-${index}`} className="module-copy">
           <span className="module-number" aria-hidden="true">{number}</span>
           <h3>{active.title}</h3><strong>{active.subtitle}</strong><p>{active.description}</p>
           <CheckList items={active.checks} />
         </div>
-        <div className="module-visual">
-          <div className="module-illustration">
-            <p><strong>Module {number}</strong><small>{active.short}</small></p>
-            <div className="module-paper module-paper-back" aria-hidden="true"><i /><i /><i /><i /><i /></div>
-            <div className="module-paper module-paper-front" aria-hidden="true"><i /><i /><i /><i /><i /></div>
-            <div className="module-result">
-              <div className="module-result-head">
-                <Icon href="/assets/icons/ui.svg#icon-doc" />
-                <strong>{index === 0 ? "Extracted data" : active.short}</strong>
-                {index === 0 && <span>12/12 Fields</span>}
-              </div>
-              <dl>{active.labels.map((label, position) => <div key={label}><dt>{label}</dt><dd>{active.values[position]}</dd></div>)}</dl>
-              {index === 0 && <div className="module-tags"><span>W-2 Form</span><span>Tax Year 2023</span></div>}
-            </div>
-          </div>
+        <div key={`visual-${index}`} className="module-visual">
+          <img className="module-artwork" src={artwork.src} alt={artwork.alt}
+            width={artwork.width} height={artwork.height} loading={animate ? "eager" : "lazy"} style={{ width: `${artworkScale * 100}%` }} />
         </div>
       </article>
     </div>

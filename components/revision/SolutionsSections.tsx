@@ -19,7 +19,7 @@ export function Benefits() {
       <SectionHeading eyebrow="Tax Velocity Benefits" title="More Returns, Less Rework, Greater Control">
         Give your tax team a more efficient way to prepare and review returns, reduce repetitive work, and manage growing workloads without compromising professional oversight.
       </SectionHeading>
-      <div className="reference-card-grid">{benefits.map((item, index) => (
+      <div className="reference-card-grid" data-card-reveal="">{benefits.map((item, index) => (
         <article className="reference-card" key={item.title}>
           <span className="eyebrow">{String(index + 1).padStart(2, "0")}</span>
           <h3>{item.title}</h3><p>{item.description}</p>
@@ -38,10 +38,10 @@ const sampleRows = [
 
 function ReturnPreview() {
   return <figure className="return-preview" aria-label="Illustrative Form 1040 review workspace">
-    <figcaption><Icon href="/assets/icons/ui.svg#icon-menu" /><strong>Taxpayer: Michael Adams (2026)</strong><span>Draft</span><span>● Auto-saved</span></figcaption>
+    <figcaption><Icon href="/assets/icons/ui.svg#icon-menu" /><strong>Taxpayer: Michael Adams (2026)</strong><span className="return-draft">Draft</span><span className="return-autosaved">Auto-saved</span></figcaption>
     <div className="return-shell">
       <div className="return-rail" aria-hidden="true">
-        {["folder", "doc", "people", "checklist", "shield"].map(icon => <Icon key={icon} href={`/assets/icons/ui.svg#icon-${icon}`} />)}
+        {["home", "document", "team", "chart", "settings"].map(icon => <Icon key={icon} href={`/assets/icons/ui.svg#icon-return-${icon}`} />)}
       </div>
       <div className="return-main">
         <div className="return-tabs"><span>Income</span><span>Deductions</span><span>Credits</span><span>Payments</span></div>
@@ -54,8 +54,8 @@ function ReturnPreview() {
         </table>
         <aside className="return-progress">
           <p>Review progress</p>
-          <div><span aria-hidden="true">✓</span><strong>Preparer<small>Completed 03/12</small></strong></div>
-          <div><span aria-hidden="true">●</span><strong>Reviewer<small>Pending sign-off</small></strong></div>
+          <div><span className="return-status-complete" aria-hidden="true"><Icon href="/assets/icons/ui.svg#icon-checkmark" /></span><strong>Preparer<small>Completed 03/12</small></strong></div>
+          <div><span className="return-status-pending" aria-hidden="true" /><strong>Reviewer<small>Pending sign-off</small></strong></div>
         </aside>
       </div>
     </div>
@@ -63,7 +63,7 @@ function ReturnPreview() {
 }
 
 export function IndividualReturns() {
-  return <section className="section blue-wash individual-returns" id="compatibility">
+  return <section className="section individual-returns" id="compatibility">
     <div className="wrap return-grid">
       <div className="return-copy">
         <p className="eyebrow">Individual Tax Returns · Form 1040</p>

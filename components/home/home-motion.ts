@@ -140,25 +140,24 @@ export function mountHomeMotion(features: readonly Feature[], heroCardSets: read
     });
   }, { threshold: [.05, .95] });
 
-  const trustGrid = document.querySelector(".trust-grid");
-  if (trustGrid) {
-    const trustCards = trustGrid.querySelectorAll<HTMLElement>(".reference-card");
-    observeScrollMotion(trustCards, entries => {
+  document.querySelectorAll("[data-card-reveal]").forEach(grid => {
+    const cards = grid.querySelectorAll(".reference-card");
+    observeScrollMotion(cards, entries => {
       let delay = 0;
       for (const { target, intersectionRatio } of entries) {
         if (!(target instanceof HTMLElement)) continue;
         if (intersectionRatio < .05) {
           target.classList.remove("is-revealing");
         } else if (intersectionRatio >= .65 && !target.classList.contains("is-revealing")) {
-          target.style.setProperty("--trust-reveal-delay", `${delay}ms`);
+          target.style.setProperty("--card-reveal-delay", `${delay}ms`);
           target.classList.add("is-revealing");
           delay += 180;
         }
       }
     }, { threshold: [.05, .65] });
-    trustGrid.classList.add("has-trust-reveal");
-    restore.push(() => trustGrid.classList.remove("has-trust-reveal"));
-  }
+    grid.classList.add("has-card-reveal");
+    restore.push(() => grid.classList.remove("has-card-reveal"));
+  });
 
   const processCards = document.querySelector(".process-cards");
   if (processCards) observeScrollMotion([processCards], ([entry]) => {

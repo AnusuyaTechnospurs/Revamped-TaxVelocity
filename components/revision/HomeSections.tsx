@@ -63,7 +63,7 @@ export function WhyTaxVelocity() {
       <SectionHeading eyebrow="Why Tax Velocity" title="Built for the Demands of Modern Tax Practices">
         Tax Velocity brings together purpose-built tax technology, data protection, professional expertise, and transparent accountability. Every detail reflects the precision and trust that tax professionals expect.
       </SectionHeading>
-      <div className="reference-card-grid trust-grid">{trustCards.map(card => (
+      <div className="reference-card-grid trust-grid" data-card-reveal="">{trustCards.map(card => (
         <article key={card.title} className="reference-card"><h3>{card.title}</h3><p>{card.description}</p></article>
       ))}</div>
       <div className="evaluation-strip">

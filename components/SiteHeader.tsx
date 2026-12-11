@@ -17,7 +17,7 @@ export function SiteHeader() {
         <Icon href="/assets/icons/ui.svg#icon-menu" />
       </button>
       <nav id="navigation" className="navigation" aria-label="Main navigation">
-        <button className="nav-dropdown" type="button" disabled>Solutions <Chevron /></button>
+        <Link className="nav-dropdown" href="/solutions">Solutions <Chevron /></Link>
         <Link className="nav-dropdown" href="/#integrations">Integrations <Chevron /></Link>
         <span>Pricing</span>
         <Link className="nav-dropdown" href="/#resources">Resources <Chevron /></Link>

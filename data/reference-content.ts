@@ -80,21 +80,139 @@ export const benefits = [
 ];
 
 export const modules = [
-  { short: "Doc Intelligence & Extraction", title: "Document Intelligence & Extraction", subtitle: "Turn Tax Documents into Structured, Actionable Information.", description: "Extract, reconcile, and analyze tax information across source documents and prior-year records while keeping sensitive client data protected.", checks: ["Multi-format OCR for PDFs and scans", "Automatic field classification (W-2, 1099, K-1)", "Confidence scoring on every value", "Handwriting recognition", "Bulk upload with auto-sorting", "Duplicate document detection"], labels: ["Wages (Box 1)", "Federal Withholding", "Taxpayer SSN"], values: ["$84,250.00", "$12,410.00", "***-**-4421"] },
-  { short: "Intelligent Research Engine", title: "Intelligent Research Engine", subtitle: "Find cited tax information during review.", description: "Look up tax research and trace answers back to the supporting material.", checks: ["Cited answers", "Source references", "Research audit trail"], labels: ["Question", "Source", "Review"], values: ["Tax treatment", "Supporting citation", "Ready to verify"] },
-  { short: "Proactive Risk Detection", title: "Proactive Risk Detection", subtitle: "See which items need closer attention.", description: "Find variances and missing information while reviewing prepared returns.", checks: ["Prior-year variances", "Missing documents", "Reviewer follow-up"], labels: ["Variance", "Source documents", "Review"], values: ["Flagged", "Check requested", "Pending"] },
-  { short: "Workflow Automation", title: "Workflow Automation", subtitle: "Connect preparation and review.", description: "Move from document intake to structured data and reviewer sign-off in one workflow.", checks: ["Document intake", "Automated preparation", "Reviewer queue"], labels: ["Intake", "Preparation", "Sign-off"], values: ["Received", "Draft prepared", "Pending"] },
-  { short: "Performance Analytics", title: "Performance Analytics", subtitle: "See the progress of your review workload.", description: "Track processing and review status across your document workflows.", checks: ["Processing progress", "Reviewer status", "Workload overview"], labels: ["Documents", "Preparation", "Review"], values: ["Collected", "In progress", "Queued"] },
-  { short: "Security & Compliance", title: "Security & Compliance", subtitle: "Keep a traceable record of document and review activity.", description: "Protect client information and record review decisions before final sign-off.", checks: ["Protected client data", "Compliance checks", "Immutable audit trails"], labels: ["Access", "Compliance", "Audit"], values: ["Protected", "Check required", "Recorded"] }
-];
-
-export const faq = [
-  ["Will Tax Velocity work with our existing tax software and systems?", "Tax Velocity supports direct integrations and document workflows. Compatibility depends on the systems your firm currently uses. Contact our team to discuss your existing technology environment and integration requirements."],
-  ["Do we need to change our existing tax preparation process to use Tax Velocity?", "The evaluation starts with your current preparation and review workflow so your firm can assess where Tax Velocity fits."],
-  ["Can we rely on AI-generated tax research for client work?", "The research tools provide citations for review. Check the cited sources and apply professional judgment before relying on an answer for client work."],
-  ["How do we know the information extracted from tax documents is accurate?", "Confidence scores, field checks, and flagged differences help reviewers verify extracted figures against the original documents."],
-  ["Is our client data used to train AI models?", "Tax Velocity does not use client data to train AI models."],
-  ["How long does it take to implement Tax Velocity?", "The evaluation covers your software, return types, and workflow requirements. The team can discuss implementation and next steps with you."],
-  ["Can we try Tax Velocity before committing?", "Use the free trial link to contact the team about trying Tax Velocity with your firm."],
-  ["What happens after we book a demo?", "The team discusses your current workflow, shows the relevant product capabilities, and reviews evaluation options."]
+  {
+    short: "Doc Intelligence & Extraction",
+    title: "Document Intelligence & Extraction",
+    subtitle: "Turn Tax Documents into Structured, Actionable Information.",
+    description: "Extract, reconcile, and analyze tax information across source documents and prior-year records while keeping sensitive client data protected.",
+    checks: [
+      "Multi-format OCR for PDFs and scans",
+      "Automatic field classification (W-2, 1099, K-1)",
+      "Confidence scoring on every value",
+      "Handwriting recognition",
+      "Bulk upload with auto-sorting",
+      "Duplicate document detection"
+    ],
+    artwork: {
+      src: "/assets/images/module-document-intelligence.png",
+      alt: "Example extracted W-2 data with field confidence indicators",
+      width: 595,
+      height: 672,
+      leftInset: 0
+    }
+  },
+  {
+    short: "Intelligent Research Engine",
+    title: "Intelligent Tax Research Engine",
+    subtitle: "Turn Complex Tax Research into Clear, Source-Backed Answers.",
+    description: "Get answers to tax questions through plain-English queries, with cited sources, confidence scoring, and visibility into conflicting guidance.",
+    checks: [
+      "Research across the IRC, Treasury Regulations, Revenue Rulings, PLRs, CCAs, and Tax Court decisions",
+      "Updates within 24 hours of new IRS guidance releases",
+      "Automatic conflict detection for ambiguities and circuit splits",
+      "Confidence scoring and transparent uncertainty indicators",
+      "Complete research audit trails, including sources, model version, and timestamps"
+    ],
+    artwork: {
+      src: "/assets/images/module-tax-research.png",
+      alt: "Example research answer with citations, confidence scoring, and a conflicting-guidance alert",
+      width: 740,
+      height: 674,
+      leftInset: 113
+    }
+  },
+  {
+    short: "Proactive Risk Detection",
+    title: "Proactive Risk Detection Engine",
+    subtitle: "Identify Tax Risks and Opportunities Across Your Client Portfolio.",
+    description: "Continuously monitor client entities to identify compliance exposure, potential credits, filing risks, and opportunities that need attention.",
+    checks: [
+      "Continuous monitoring across client entities",
+      "Economic nexus detection across all 50 states",
+      "Identification of R&D, §45L, §179D, and ERC cleanup opportunities",
+      "IRS notice pattern matching",
+      "Priority-ranked risk dashboard based on severity, deadlines, and estimated financial impact"
+    ],
+    artwork: {
+      src: "/assets/images/module-risk-detection.png",
+      alt: "Risk dashboard with nexus monitoring, ranked clients, alerts, and deadlines",
+      width: 740,
+      height: 674,
+      leftInset: 113
+    }
+  },
+  {
+    short: "Workflow Automation",
+    title: "Workflow Automation & Document Drafting",
+    subtitle: "Automate Routine Tax Documentation and Client Deliverables.",
+    description: "Reduce repetitive drafting and administrative work with automated tax communications, planning documents, and delivery workflows.",
+    checks: [
+      "Client memos with inline citations and plain-language explanations",
+      "IRS notice response generation for CP2000, 6530, and audit IDR responses",
+      "Engagement letters populated using intake data",
+      "Tax planning summaries with scenario comparisons and dollar-impact estimates",
+      "Integrated e-signature collection",
+      "Automatic firm branding across deliverables"
+    ],
+    artwork: {
+      src: "/assets/images/module-workflow-drafting.png",
+      alt: "Document workflow progressing from generation to review to delivery, with a drafted memo and signed letter",
+      width: 594,
+      height: 672,
+      leftInset: 0
+    }
+  },
+  {
+    short: "Performance Analytics",
+    title: "Performance Analytics & Practice Intelligence",
+    subtitle: "Make Better Decisions with Clearer Insights into Firm Performance.",
+    description: "Turn operational and client-level data into actionable insights for resource planning, profitability analysis, and practice growth.",
+    checks: [
+      "Staff utilization and realization tracking",
+      "Per-client profitability and time-to-completion benchmarks",
+      "Research activity and query analytics",
+      "Busy-season capacity planning and workload distribution",
+      "Client retention risk scoring",
+      "Exportable partner reports and firm KPI dashboards"
+    ],
+    artwork: {
+      src: "/assets/images/module-practice-analytics.png",
+      alt: "Firm KPI dashboard showing utilization, realization, profit, workload, and retention",
+      width: 594,
+      height: 672,
+      leftInset: 0
+    }
+  },
+  {
+    short: "Security & Compliance",
+    title: "Enterprise Security & Compliance Infrastructure",
+    subtitle: "Protect Client Data with Enterprise-Grade Security and Accountability.",
+    description: "Safeguard sensitive tax information with certified security practices, controlled access, encryption, and comprehensive audit records.",
+    checks: [
+      "SOC 2 Type II certification",
+      "AES-256 encryption at rest and TLS 1.3 in transit",
+      "Per-firm key management",
+      "Role-based access with client- and action-level permissions",
+      "SAML SSO and directory synchronization with Azure AD and Okta on Enterprise plans",
+      "Searchable, exportable audit logs",
+      "Contractual commitment that client data is never used to train AI models"
+    ],
+    artwork: {
+      src: "/assets/images/module-security-compliance.png",
+      alt: "Security overview with encryption and SSO badges, access controls, and recent audit events",
+      width: 744,
+      height: 674,
+      leftInset: 149
+    }
+  }
 ] as const;
+
+export const faq: readonly (readonly [question: string, answer: string])[] = [
+  ["Will Tax Velocity work with our existing tax software and systems?", "Tax Velocity supports direct integrations and document workflows. Compatibility depends on the systems your firm currently uses. Contact our team to discuss your existing technology environment and integration requirements."],
+  ["Do we need to change our existing tax preparation process to use Tax Velocity?", "Tax Velocity is designed to support tax operations through its connected modules for document processing, research, risk detection, and workflow automation. The implementation approach can be discussed based on your firm's existing processes."],
+  ["Can we rely on AI-generated tax research for client work?", "Tax Velocity provides cited, source-linked research results, confidence scoring, and visibility into conflicting guidance. Tax professionals can review the underlying sources and apply their judgment before relying on research in client matters."],
+  ["How do we know the information extracted from tax documents is accurate?", "Tax Velocity reports 99%+ extraction accuracy on common tax documents, including K-1, W-2, 1099, 1065, and 1120-S. Extracted information can be checked against source documents as part of your firm's review process."],
+  ["Is our client data used to train AI models?", "No. Tax Velocity provides a contractual commitment that client data is never used to train AI models. The platform also uses encryption and access controls to protect sensitive information."],
+  ["How long does it take to implement Tax Velocity?", "The stated full setup time is under 30 minutes. Your firm's implementation requirements may vary depending on integrations, access configuration, and the modules being deployed."],
+  ["Can we try Tax Velocity before committing?", "Yes. Tax Velocity offers a 14-day free trial, allowing firms to explore the platform before making a commitment."]
+];

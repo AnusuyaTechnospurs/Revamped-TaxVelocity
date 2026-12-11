@@ -55,8 +55,15 @@ export function ClosingCta({ solutions = false }: { solutions?: boolean }) {
             {solutions ? "Book a Demo" : "Start Your Free Trial"} <Icon href="/assets/icons/ui.svg#icon-external" />
           </a>
         </div>
-        <img className="demo-media" src={solutions ? "/assets/images/solutions-demo.jpg" : "/assets/images/home-trial.png"}
-          alt={solutions ? "Tax Velocity product demo on a laptop" : "A laptop processing tax documents in Tax Velocity"} width={solutions ? 1536 : 407} height={solutions ? 1024 : 334} loading="lazy" />
+        {solutions ? (
+          <div className="demo-media-frame">
+            <img className="demo-media" src="/assets/images/solutions-demo.jpg" alt="Tax Velocity product demo on a laptop"
+              width={1536} height={1024} loading="lazy" />
+          </div>
+        ) : (
+          <img className="demo-media" src="/assets/images/home-trial.png" alt="A laptop processing tax documents in Tax Velocity"
+            width={407} height={334} loading="lazy" />
+        )}
       </div>
     </div>
   </section>;
