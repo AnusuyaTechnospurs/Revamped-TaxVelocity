@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { modules } from "@/data/reference-content";
 import { CheckList, SectionHeading } from "./ui";
+import { ModuleArtwork } from "./ModuleArtwork";
 
 const slideInterval = 3000;
 
@@ -52,7 +53,6 @@ export function Modules() {
   const active = modules[index];
   const number = String(index + 1).padStart(2, "0");
   const { artwork } = active;
-  const artworkScale = artwork.width / (artwork.width - artwork.leftInset);
 
   return <section className="section platform-modules" id="platform">
     <div className="wrap">
@@ -72,8 +72,7 @@ export function Modules() {
           <CheckList items={active.checks} />
         </div>
         <div key={`visual-${index}`} className="module-visual">
-          <img className="module-artwork" src={artwork.src} alt={artwork.alt}
-            width={artwork.width} height={artwork.height} loading={animate ? "eager" : "lazy"} style={{ width: `${artworkScale * 100}%` }} />
+          <ModuleArtwork artwork={artwork} index={index} eager={animate} />
         </div>
       </article>
     </div>

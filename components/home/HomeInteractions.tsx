@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect } from "react";
-import type { Feature, HeroStat } from "@/data/site";
+import type { HeroStat } from "@/data/site";
+import type { Capability } from "@/data/reference-content";
 import { mountHomeMotion } from "./home-motion";
 
 interface HomeInteractionsProps {
-  features?: readonly Feature[];
+  features?: readonly Capability[];
   heroStats?: readonly HeroStat[];
   alternateHeroStats?: readonly HeroStat[];
 }

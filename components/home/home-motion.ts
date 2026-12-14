@@ -1,4 +1,5 @@
-import type { Feature, HeroStat } from "@/data/site";
+import type { HeroStat } from "@/data/site";
+import type { Capability } from "@/data/reference-content";
 
 interface CarouselOptions {
   pauseOnCardHover?: boolean;
@@ -12,7 +13,7 @@ function element<T extends Element = HTMLElement>(selector: string, scope: Paren
   return result;
 }
 
-export function mountHomeMotion(features: readonly Feature[], heroCardSets: readonly (readonly HeroStat[])[]) {
+export function mountHomeMotion(features: readonly Capability[], heroCardSets: readonly (readonly HeroStat[])[]) {
   const root = document.documentElement;
   const controller = new AbortController();
   const { signal } = controller;
@@ -159,6 +160,12 @@ export function mountHomeMotion(features: readonly Feature[], heroCardSets: read
     restore.push(() => grid.classList.remove("has-card-reveal"));
   });
 
+  const returnPreview = document.querySelector(".return-preview");
+  if (returnPreview) observeScrollMotion([returnPreview], ([entry]) => {
+    if (entry.intersectionRatio >= .55) returnPreview.classList.add("is-revealing");
+    else if (entry.intersectionRatio < .05) returnPreview.classList.remove("is-revealing");
+  }, { threshold: [.05, .55] });
+
   const processCards = document.querySelector(".process-cards");
   if (processCards) observeScrollMotion([processCards], ([entry]) => {
     processCards.classList.toggle("is-running", entry.intersectionRatio >= .23);
@@ -171,18 +178,21 @@ export function mountHomeMotion(features: readonly Feature[], heroCardSets: read
     const featureScreenshots = document.querySelectorAll<HTMLElement>("[data-feature-screenshot]");
     const featurePanel = element("#feature-detail");
     const featureGrid = element(".features-grid");
+    const featurePreview = element(".feature-preview", featureGrid);
     const pageButtons = [...featureGrid.querySelectorAll<HTMLButtonElement>("[data-feature-start]")];
     const pages = pageButtons.map(button => ({
       button,
       group: document.getElementById(button.getAttribute("aria-controls") ?? ""),
       start: Number(button.dataset.featureStart)
     }));
-    const featureInterval = 3000;
     let featureIndex = 0;
     let featuresInView = false;
+    let previewHovered = false;
     let featureTimer: number | undefined;
+    let playbackEndsAt: number | undefined;
 
     function showFeature(index: number, manual = false) {
+      if (index !== featureIndex) playbackEndsAt = undefined;
       featureIndex = index;
       const button = featureButtons[index];
       const key = button.dataset.feature;
@@ -201,21 +211,57 @@ export function mountHomeMotion(features: readonly Feature[], heroCardSets: read
       }
       featureTitle.textContent = feature.title;
       featureSubtitle.textContent = feature.subtitle;
-      featureScreenshots.forEach(image => {
-        image.hidden = image.dataset.featureScreenshot !== key;
-      });
+    }
+
+    function updateFeaturePreview() {
+      const key = features[featureIndex].key;
+      const shouldPlay = featuresInView && !reducedMotion.matches && !document.hidden;
+      let activeImage: HTMLImageElement | null = null;
+      for (const preview of featureScreenshots) {
+        const selected = preview.dataset.featureScreenshot === key;
+        preview.hidden = !selected;
+        const source = preview.querySelector<HTMLSourceElement>("[data-animation-src]");
+        if (!source) continue;
+        const desired = selected && shouldPlay ? source.dataset.animationSrc : undefined;
+        if (desired) {
+          if (source.srcset !== desired) source.srcset = desired;
+          activeImage = preview.querySelector("img");
+        } else {
+          source.removeAttribute("srcset");
+        }
+      }
+      return activeImage;
+    }
+
+    function advanceFeature() {
+      if (document.querySelector("dialog[open]")) {
+        featureTimer = setTimer(advanceFeature, 250);
+        return;
+      }
+      showFeature((featureIndex + 1) % featureButtons.length);
+      scheduleFeatureRotation();
     }
 
     function scheduleFeatureRotation() {
       clearTimer(featureTimer);
-      if (!featuresInView || reducedMotion.matches || document.hidden) return;
-      featureTimer = setTimer(() => {
-        if (!document.querySelector("dialog[open]")) {
-          showFeature((featureIndex + 1) % featureButtons.length);
-        }
-        scheduleFeatureRotation();
-      }, featureInterval);
+      const image = updateFeaturePreview();
+      if (!image) {
+        playbackEndsAt = undefined;
+        return;
+      }
+
+      const feature = features[featureIndex];
+      const gifUrl = new URL(feature.image, document.baseURI).href;
+      // Once the GIF has loaded, allow enough time for all of its frames.
+      if (image.complete && image.currentSrc === gifUrl) {
+        playbackEndsAt ??= performance.now() + feature.durationMs;
+      }
+      if (previewHovered || playbackEndsAt === undefined) return;
+      featureTimer = setTimer(advanceFeature, Math.max(0, playbackEndsAt - performance.now()));
     }
+
+    featurePreview.addEventListener("load", scheduleFeatureRotation, { capture: true, signal });
+    featurePreview.addEventListener("error", scheduleFeatureRotation, { capture: true, signal });
 
     featureButtons.forEach((button, index) => {
       button.addEventListener("click", () => {
@@ -235,10 +281,20 @@ export function mountHomeMotion(features: readonly Feature[], heroCardSets: read
     featureGrid.addEventListener("keydown", scheduleFeatureRotation, { signal });
     featureGrid.addEventListener("wheel", scheduleFeatureRotation, { signal, passive: true });
 
-    observeScrollMotion([featureGrid], ([entry]) => {
-      featuresInView = entry.intersectionRatio >= .15;
+    featurePreview.addEventListener("pointerenter", event => {
+      if (event.pointerType !== "mouse") return;
+      previewHovered = true;
       scheduleFeatureRotation();
-    }, { threshold: .15 });
+    }, { signal });
+    featurePreview.addEventListener("pointerleave", () => {
+      previewHovered = false;
+      scheduleFeatureRotation();
+    }, { signal });
+
+    observeScrollMotion([featurePreview], ([entry]) => {
+      featuresInView = entry.intersectionRatio >= .25;
+      scheduleFeatureRotation();
+    }, { threshold: .25 });
 
     reducedMotion.addEventListener("change", scheduleFeatureRotation, { signal });
     document.addEventListener("visibilitychange", scheduleFeatureRotation, { signal });

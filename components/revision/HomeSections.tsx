@@ -39,17 +39,13 @@ export function Capabilities() {
             <div><h3 id="feature-title">{capabilities[0].title}</h3><p id="feature-subtitle">{capabilities[0].subtitle}</p></div>
           </header>
           <div className="feature-preview">
-            {capabilities.map((feature, index) => {
-              const [width, height] = feature.imageSize ?? (feature.image ? [692, 406] : [1835, 857]);
-              return (
-                <img key={feature.key}
-                  className={feature.image ? "capability-image" : "capability-placeholder"}
-                  data-feature-screenshot={feature.key}
-                  src={feature.image || "/assets/images/capabilities-wip.jpg"}
-                  alt={feature.alt || "Capability image work in progress"}
-                  width={width} height={height} loading="lazy" hidden={index !== 0} />
-              );
-            })}
+            {capabilities.map((feature, index) => (
+              <picture key={feature.key} data-feature-screenshot={feature.key} hidden={index !== 0}>
+                <source media="(prefers-reduced-motion: no-preference)" data-animation-src={feature.image} />
+                <img className="capability-image" src={feature.poster} alt={feature.alt}
+                  width={feature.imageSize[0]} height={feature.imageSize[1]} loading="lazy" />
+              </picture>
+            ))}
           </div>
         </article>
       </div>
