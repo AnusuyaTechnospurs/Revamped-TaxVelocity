@@ -35,7 +35,32 @@ export function HeaderInteractions() {
       }
     }, { signal });
 
+    const dropdowns = navigation.querySelectorAll<HTMLButtonElement>(".nav-dropdown");
+    let activeDropdown: HTMLButtonElement | null = null;
+    const mobileLayout = matchMedia("(max-width: 900px)");
+
+    function setDropdown(next: HTMLButtonElement | null) {
+      if (activeDropdown === next) return;
+      if (activeDropdown) updateDropdown(activeDropdown, false);
+      activeDropdown = next;
+      if (next) updateDropdown(next, true);
+    }
+
+    function updateDropdown(button: HTMLButtonElement, open: boolean) {
+      button.setAttribute("aria-expanded", String(open));
+      const panelId = button.getAttribute("aria-controls");
+      const panel = panelId && document.getElementById(panelId);
+      if (panel) panel.hidden = !open;
+    }
+
+    dropdowns.forEach(button => {
+      button.addEventListener("click", () => {
+        setDropdown(activeDropdown === button ? null : button);
+      }, { signal });
+    });
+
     const setMenu = (open: boolean) => {
+      if (!open) setDropdown(null);
       navigation.classList.toggle("is-open", open);
       menuToggle.setAttribute("aria-expanded", String(open));
       menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
@@ -44,13 +69,24 @@ export function HeaderInteractions() {
     menuToggle.addEventListener("click", () => {
       setMenu(menuToggle.getAttribute("aria-expanded") === "false");
     }, { signal });
-    matchMedia("(max-width: 850px)").addEventListener("change", () => setMenu(false), { signal });
+    mobileLayout.addEventListener("change", () => setMenu(false), { signal });
     document.addEventListener("click", event => {
       const target = event.target;
-      if (target instanceof Element && (!target.closest(".site-header") || target.closest(".site-header a"))) setMenu(false);
+      if (!(target instanceof Element)) return;
+      if (!target.closest(".site-header") || target.closest(".site-header a")) setMenu(false);
+      else if (!target.closest(".nav-entry")) setDropdown(null);
+    }, { signal });
+    navigation.addEventListener("focusout", event => {
+      if (event.relatedTarget instanceof Node && !navigation.contains(event.relatedTarget)) setDropdown(null);
     }, { signal });
     document.addEventListener("keydown", event => {
       if (event.key !== "Escape" || document.querySelector("dialog[open]") || event.defaultPrevented) return;
+      if (activeDropdown) {
+        const trigger = activeDropdown;
+        setDropdown(null);
+        trigger.focus();
+        return;
+      }
       if (navigation.classList.contains("is-open")) {
         setMenu(false);
         menuToggle.focus();

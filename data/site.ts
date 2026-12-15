@@ -6,7 +6,7 @@ export interface Feature { key: string; title: string; description: string; subt
 export interface TaxForm { number: string; label: string }
 export interface WorkflowStep { title: string; description: string; image: string; icon: string }
 export interface Logo { src: string; alt: string }
-export interface Resource { id: string; title: string; description: string; image: string; alt: string; label: string; tones: readonly string[] }
+export interface Resource { id: string; title: string; description: string; image: string; alt: string }
 export interface Review { quote: string; initials: string; name: string; role: string; stars: string }
 export type ReviewPage = readonly Review[];
 
@@ -299,39 +299,21 @@ export const resources: readonly Resource[] = [
     "title": "Product Interface",
     "description": "Intuitive workspace designed for review efficiency.",
     "image": "/assets/images/product_interface.png",
-    "alt": "Tax Velocity product dashboard",
-    "label": "Product interface preview",
-    "tones": [
-      "blue",
-      "teal",
-      "violet"
-    ]
+    "alt": "Tax Velocity product dashboard"
   },
   {
     "id": "sample-output-media",
     "title": "Sample Outputs",
     "description": "Examine the quality and accuracy of AI-prepared returns.",
     "image": "/assets/images/sample_outputs.png",
-    "alt": "Sample prepared tax document",
-    "label": "Sample tax return preview",
-    "tones": [
-      "teal",
-      "violet",
-      "blue"
-    ]
+    "alt": "Sample prepared tax document"
   },
   {
     "id": "review-process-media",
     "title": "Review Process",
     "description": "See how sign-offs and audit trails are captured.",
     "image": "/assets/images/review_process.png",
-    "alt": "Tax Velocity review history screen",
-    "label": "Review process preview",
-    "tones": [
-      "violet",
-      "blue",
-      "teal"
-    ]
+    "alt": "Tax Velocity review history screen"
   }
 ];
 

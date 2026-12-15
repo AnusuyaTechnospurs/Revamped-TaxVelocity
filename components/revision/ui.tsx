@@ -19,26 +19,23 @@ export function CheckList({ items }: { items: readonly string[] }) {
 export function WatchDemo() {
   return <button className="hero-demo" type="button" data-watch-demo aria-haspopup="dialog">
     <span className="hero-demo-icon"><Icon href="/assets/icons/ui.svg#icon-play" /></span>
-    Watch 2-min demo
+    Watch Product Demo
   </button>;
 }
 
 export function PageDialogs() {
   return <>
-    <dialog id="site-dialog" aria-labelledby="dialog-title">
-      <div className="dialog-inner">
-        <button className="icon-button dialog-close" type="button" aria-label="Close preview">×</button>
-        <h2 id="dialog-title" />
-        <div id="dialog-content" />
-      </div>
+    <dialog id="site-dialog" aria-label="Screen preview">
+      <form method="dialog">
+        <button className="icon-button dialog-close" aria-label="Close screen preview">×</button>
+      </form>
+      <div className="screen-preview-image" />
     </dialog>
-    <dialog id="walkthrough-dialog" aria-labelledby="walkthrough-title">
-      <div className="dialog-inner walkthrough-inner">
-        <form method="dialog"><button className="icon-button dialog-close" aria-label="Close walkthrough">×</button></form>
-        <h2 id="walkthrough-title">Tax Velocity product walkthrough</h2>
-        <div className="walkthrough-screen">Walkthrough video coming soon</div>
-        <a className="button" href={demoEmail}>Book a Demo</a>
-      </div>
+    <dialog id="walkthrough-dialog" aria-label="Tax Velocity product demo">
+      <form method="dialog">
+        <button className="icon-button dialog-close" aria-label="Close product demo">×</button>
+      </form>
+      <video src="/assets/video/tax-velocity-product-demo.mp4" controls playsInline preload="none" aria-label="Tax Velocity product demo" />
     </dialog>
   </>;
 }

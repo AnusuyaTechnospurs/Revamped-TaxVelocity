@@ -1,4 +1,4 @@
-import { capabilities, capabilityPageSize, trustCards } from "@/data/reference-content";
+import { capabilities, capabilityPageSize, trialEmail, trustCards } from "@/data/reference-content";
 import { Icon } from "@/components/ui";
 import { SectionHeading } from "./ui";
 
@@ -64,7 +64,7 @@ export function WhyTaxVelocity() {
       ))}</div>
       <div className="evaluation-strip">
         <h3>Experience a Smarter Way to Manage Tax Workflows</h3>
-        <a className="button button-wide" href="#pilot">Start Your Evaluation</a>
+        <a className="button button-wide" href={trialEmail}>Start Your Free Trial</a>
       </div>
     </div>
   </section>;
