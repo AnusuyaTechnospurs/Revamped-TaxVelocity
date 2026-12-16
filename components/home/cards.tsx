@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { Icon } from "@/components/ui";
 import type { HeroStat, Logo, Resource, Review } from "@/data/site";
 
@@ -22,17 +21,10 @@ export function LogoTiles({ logos, width }: { logos: readonly Logo[]; width: num
 
 export function ResourceCard({ item }: { item: Resource }) {
   return (
-    <article data-preview-carousel="">
-      <div id={item.id} className="asset-slot resource-media" data-asset={item.image} style={{ "--asset-ratio": "377 / 282" } as CSSProperties}>
-        <span className="asset-label">{item.label}</span>
-        <img data-preview-slide="" src={item.image} alt={item.alt} width={377} height={282} loading="lazy" />
-        {item.tones.map((tone, index) => (
-          <div key={tone} data-preview-slide="" data-preview-tone={tone} hidden>Placeholder {index + 1}</div>
-        ))}
-      </div>
-      <div className="preview-dots" data-preview-controls="" hidden />
+    <article>
+      <img id={item.id} className="resource-media" src={item.image} alt={item.alt} width={377} height={282} loading="lazy" />
       <h3>{item.title}</h3><p>{item.description}</p>
-      <button type="button" className="text-button" data-image={item.title} data-media={item.id}>View Screens <Icon href="/assets/icons/ui.svg#icon-arrow" /></button>
+      <button type="button" className="text-button" data-media={item.id} aria-haspopup="dialog" aria-label={`View Screen for ${item.title}`}>View Screen <Icon href="/assets/icons/ui.svg#icon-arrow" /></button>
     </article>
   );
 }

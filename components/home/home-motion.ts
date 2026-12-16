@@ -486,14 +486,6 @@ export function mountHomeMotion(features: readonly Capability[], heroCardSets: r
     }
   }
 
-  document.querySelectorAll<HTMLElement>("[data-preview-carousel]").forEach(carousel => {
-    const media = element(".resource-media", carousel);
-    const slides = [...media.querySelectorAll<HTMLElement>(":scope > :is(img, [data-preview-slide])")];
-    carousel.setAttribute("aria-roledescription", "carousel");
-    carousel.setAttribute("aria-label", element("h3", carousel).textContent ?? "");
-    setupSlideCarousel(carousel, media, slides, "Image", 3000, { pauseOnCardHover: false });
-  });
-
   function slideReviews(track: HTMLElement, previous: HTMLElement, next: HTMLElement, direction: number) {
     track.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
     const timing = { duration: 660, easing: "cubic-bezier(.4, 0, .2, 1)" };
@@ -594,42 +586,37 @@ export function mountHomeMotion(features: readonly Capability[], heroCardSets: r
   }
 
   const dialog = element<HTMLDialogElement>("#site-dialog");
-  const dialogTitle = element("#dialog-title");
-  const dialogContent = element("#dialog-content");
-  const dialogClose = element(".dialog-close", dialog);
+  const previewImage = element(".screen-preview-image", dialog);
   const walkthrough = element<HTMLDialogElement>("#walkthrough-dialog");
-
-  function showDialog(title: string, ...content: Node[]) {
-    dialogTitle.textContent = title;
-    dialogContent.replaceChildren(...content);
-    dialog.showModal();
-    dialogClose.focus();
-  }
+  const video = element<HTMLVideoElement>("video", walkthrough);
 
   document.addEventListener("click", event => {
     if (!(event.target instanceof Element)) return;
     if (event.target.closest("[data-watch-demo]")) {
       walkthrough.showModal();
+      void video.play().catch(() => {
+        // The player controls are available if the browser blocks autoplay.
+      });
       return;
     }
-    const control = event.target.closest<HTMLElement>("[data-image]");
-    const source = control?.dataset.media && document.getElementById(control.dataset.media);
-    if (source && control.dataset.image) {
-      const preview = source.cloneNode(true) as HTMLElement;
-      preview.removeAttribute("id");
-      const slide = preview.querySelector(":scope > :is(img, [data-preview-slide]):not([hidden])");
-      if (slide) {
-        if (slide instanceof HTMLImageElement) slide.loading = "eager";
-        preview.replaceChildren(slide);
-      }
-      showDialog(control.dataset.image, preview);
+    const imageId = event.target.closest<HTMLElement>("[data-media]")?.dataset.media;
+    const image = imageId && document.getElementById(imageId);
+    if (image instanceof HTMLImageElement) {
+      const preview = new Image();
+      preview.src = image.currentSrc || image.src;
+      preview.alt = image.alt;
+      dialog.setAttribute("aria-label", image.alt);
+      previewImage.replaceChildren(preview);
+      dialog.showModal();
     }
   }, { signal });
 
-  dialogClose.addEventListener("click", () => dialog.close(), { signal });
-  dialog.addEventListener("click", event => {
-    if (event.target === dialog) dialog.close();
-  }, { signal });
+  for (const modal of [dialog, walkthrough]) {
+    modal.addEventListener("click", event => {
+      if (event.target === modal) modal.close();
+    }, { signal });
+  }
+  walkthrough.addEventListener("close", () => video.pause(), { signal });
 
   return () => {
     controller.abort();
@@ -639,6 +626,7 @@ export function mountHomeMotion(features: readonly Capability[], heroCardSets: r
     activeHeroFades.forEach(animation => animation.cancel());
     if (dialog.open) dialog.close();
     if (walkthrough.open) walkthrough.close();
+    video.pause();
     restore.forEach(reset => reset());
     root.classList.remove("has-scroll-motion");
   };

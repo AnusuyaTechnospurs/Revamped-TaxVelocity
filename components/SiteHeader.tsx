@@ -2,9 +2,18 @@ import Link from "next/link";
 import { Icon } from "./ui";
 import { HeaderInteractions } from "./HeaderInteractions";
 import { demoEmail, trialEmail } from "@/data/reference-content";
+import { comingSoonPath, navigation, type NavigationItem } from "@/data/navigation";
 
 function Chevron() {
   return <Icon href="/assets/icons/ui.svg#icon-down" />;
+}
+
+function MenuItem({ item }: { item: NavigationItem }) {
+  if (item.href?.startsWith("mailto:")) return <a href={item.href}>{item.label}</a>;
+
+  return <Link href={item.href ?? comingSoonPath}>
+    {item.label}{item.soon && <span className="nav-soon">Soon</span>}
+  </Link>;
 }
 
 export function SiteHeader() {
@@ -17,11 +26,32 @@ export function SiteHeader() {
         <Icon href="/assets/icons/ui.svg#icon-menu" />
       </button>
       <nav id="navigation" className="navigation" aria-label="Main navigation">
-        <Link className="nav-dropdown" href="/solutions">Solutions <Chevron /></Link>
-        <Link className="nav-dropdown" href="/#integrations">Integrations <Chevron /></Link>
-        <span>Pricing</span>
-        <Link className="nav-dropdown" href="/#resources">Resources <Chevron /></Link>
-        <button className="nav-dropdown" type="button" disabled>Company <Chevron /></button>
+        {navigation.map(item => {
+          const panelId = `nav-${item.label.toLowerCase()}`;
+          if (!("groups" in item)) return <div key={item.label} className="nav-entry"><MenuItem item={item} /></div>;
+
+          const toggle = (
+            <button id={`${panelId}-toggle`} className="nav-dropdown" type="button"
+              aria-label={item.href ? `${item.label} submenu` : undefined} aria-expanded="false" aria-controls={panelId}>
+              {!item.href && item.label} <Chevron />
+            </button>
+          );
+
+          return <div key={item.label} className="nav-entry">
+            {item.href ? <div className="nav-split"><Link href={item.href}>{item.label}</Link>{toggle}</div> : toggle}
+            <div id={panelId} className="nav-mega-panel" aria-labelledby={`${panelId}-toggle`} role="region" hidden>
+              {item.groups.map(group => (
+                <div key={group.items[0].label} className="nav-mega-group">
+                  <h2>{group.heading.href ? <Link href={group.heading.href}>{group.heading.label}</Link> : group.heading.label}</h2>
+                  <ul>{group.items.map(link => <li key={link.label}><MenuItem item={link} /></li>)}</ul>
+                </div>
+              ))}
+            </div>
+          </div>;
+        })}
+        <div className="nav-mobile-actions">
+          <a className="button button-small" href={demoEmail}>Book a Demo</a>
+        </div>
       </nav>
       <div className="header-actions">
         <a className="button button-small header-demo" href={demoEmail}>Book a Demo</a>
