@@ -45,7 +45,7 @@ export function ClosingCta({ solutions = false }: { solutions?: boolean }) {
     <div className="wrap">
       <div className="demo-card">
         <div>
-          <p className="eyebrow">{solutions ? "See Tax Velocity in Action" : "Plan Ahead for the 2027 Tax Season"}</p>
+          <p className="eyebrow">{solutions ? "See Tax Velocity in Action" : "Plan Ahead for the 2026 Tax Season"}</p>
           <h2>{solutions ? "Experience a Smarter Way to Prepare and Review Taxes" : "Ready to Eliminate Manual Document Processing?"}</h2>
           <p>{solutions ? "Discover how Tax Velocity automates document processing, simplifies tax preparation, and helps your firm handle more returns with confidence." : "Join 500+ CPA and accounting firms that have automated their document workflows with Tax Velocity. Get started in under 30 minutes, with your first 14 days completely free."}</p>
           <a className="button button-green" href={solutions ? demoEmail : trialEmail}>
