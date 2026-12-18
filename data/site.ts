@@ -87,8 +87,8 @@ export const heroStats: readonly HeroStat[] = [
     "icon": "/assets/icons/ui.svg?v=20261201-7#icon-clock"
   },
   {
-    "value": "SOC",
-    "title": "Type certified",
+    "value": "SOC 2",
+    "title": "Certified",
     "description": "End-to-end encrypted",
     "icon": "/assets/icons/ui.svg#icon-shield"
   },
