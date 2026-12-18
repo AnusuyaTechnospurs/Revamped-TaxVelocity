@@ -499,12 +499,14 @@ export function mountHomeMotion(features: readonly Capability[], heroCardSets: r
     ], timing);
   }
 
-  const testimonialPages = element("#testimonial-pages");
-  setupSlideCarousel(element(".testimonials-carousel"), testimonialPages, [...testimonialPages.querySelectorAll<HTMLElement>("[data-testimonial-page]")], "Review page", 3000, {
-    pauseOnCardHover: false,
-    initialDelay: 1000,
-    transition: slideReviews
-  });
+  const testimonialPages = document.querySelector<HTMLElement>("#testimonial-pages");
+  if (testimonialPages) {
+    setupSlideCarousel(element(".testimonials-carousel"), testimonialPages, [...testimonialPages.querySelectorAll<HTMLElement>("[data-testimonial-page]")], "Review page", 3000, {
+      pauseOnCardHover: false,
+      initialDelay: 1000,
+      transition: slideReviews
+    });
+  }
 
   if (document.querySelector("#stack-carousel")) {
     const logoViewport = element("#stack-carousel");

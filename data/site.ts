@@ -87,8 +87,8 @@ export const heroStats: readonly HeroStat[] = [
     "icon": "/assets/icons/ui.svg?v=20261201-7#icon-clock"
   },
   {
-    "value": "SOC 2",
-    "title": "Type II certified",
+    "value": "SOC",
+    "title": "Type certified",
     "description": "End-to-end encrypted",
     "icon": "/assets/icons/ui.svg#icon-shield"
   },
@@ -239,14 +239,18 @@ export const workflowSteps: readonly WorkflowStep[] = [
   }
 ];
 
-export const partnerLogos: readonly Logo[] = [
+export const securityLogos: readonly Logo[] = [
   {
-    "src": "/assets/images/sage-partner.png",
-    "alt": "Sage Partner"
+    "src": "/assets/images/security-soc-2.png",
+    "alt": "SOC 2 Certified"
   },
   {
-    "src": "/assets/images/quickbooks-self-employed.png",
-    "alt": "Intuit QuickBooks Self-Employed"
+    "src": "/assets/images/security-gdpr.png",
+    "alt": "GDPR"
+  },
+  {
+    "src": "/assets/images/security-ccpa.png",
+    "alt": "CCPA"
   },
   {
     "src": "/assets/images/iso-9001-2015.png",
@@ -295,27 +299,29 @@ export const taxStackLogos: readonly Logo[] = [
 
 export const resources: readonly Resource[] = [
   {
-    "id": "product-interface-media",
-    "title": "Product Interface",
-    "description": "Intuitive workspace designed for review efficiency.",
-    "image": "/assets/images/product_interface.png",
-    "alt": "Tax Velocity product dashboard"
+    "id": "document-processing-media",
+    "title": "Document Processing",
+    "description": "Intake, split, extract and reconcile documents.",
+    "image": "/assets/images/resource-document-processing.png",
+    "alt": "Documents moving through split, extract, and reconcile steps"
   },
   {
-    "id": "sample-output-media",
-    "title": "Sample Outputs",
-    "description": "Examine the quality and accuracy of AI-prepared returns.",
-    "image": "/assets/images/sample_outputs.png",
-    "alt": "Sample prepared tax document"
+    "id": "intelligence-compute-media",
+    "title": "Intelligence & Compute",
+    "description": "Calculates returns and powers tax research.",
+    "image": "/assets/images/resource-intelligence-compute.png",
+    "alt": "AI-assisted tax return calculations and tax research"
   },
   {
-    "id": "review-process-media",
-    "title": "Review Process",
-    "description": "See how sign-offs and audit trails are captured.",
-    "image": "/assets/images/review_process.png",
-    "alt": "Tax Velocity review history screen"
+    "id": "review-validate-media",
+    "title": "Review & Validate",
+    "description": "AI review, validation and CPA sign-off.",
+    "image": "/assets/images/resource-review-validate.png",
+    "alt": "A tax return moving through AI review, validation, and CPA sign-off"
   }
 ];
+
+export const publishTestimonials = false;
 
 export const reviews: readonly ReviewPage[] = [
   [

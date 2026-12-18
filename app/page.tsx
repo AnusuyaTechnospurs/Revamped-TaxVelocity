@@ -13,7 +13,7 @@ import { PainPoints } from "@/components/revision/PainPoints";
 import { ClosingCta, PageDialogs } from "@/components/revision/ui";
 import { WorkflowCards } from "@/components/revision/WorkflowCards";
 import { capabilities, revisedMetrics, revisedStats, rotatingStats } from "@/data/reference-content";
-import { partnerLogos, taxStackLogos, resources, reviews, pilotChecklist } from "@/data/site";
+import { securityLogos, taxStackLogos, resources, reviews, pilotChecklist } from "@/data/site";
 
 export default function HomePage() {
   return <>
@@ -25,7 +25,7 @@ export default function HomePage() {
       <Comparison />
       <Capabilities />
       <WorkflowCards />
-      <Security logos={partnerLogos} />
+      <Security logos={securityLogos} />
       <WhyTaxVelocity />
       <Pilot items={pilotChecklist} />
       <Resources items={resources} />

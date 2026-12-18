@@ -846,17 +846,21 @@ ul, ol { padding: 0; list-style: none; }
 .security-title .eyebrow { color: var(--security-label); font-size: .875rem; line-height: 20px; letter-spacing: 0; }
 .security-title h2 { margin-top: 12px; color: var(--security-heading); font-size: clamp(1.6rem, 2.5vw, 2.125rem); line-height: 1.265; letter-spacing: 0; }
 .security-row .button { min-width: 200px; margin-block-start: 10px; font-size: 1rem; font-weight: 650; }
-.partner-logos {
+.security-logos {
+  --security-logo-gap: clamp(14px, calc(10vw - 39px), 105px);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   align-items: center;
+  gap: var(--security-logo-gap);
   margin-block-start: 48px;
-  margin-inline: calc(var(--security-icon-size) + var(--security-gap) + 1px) 10px;
 }
-.partner-logos li { position: relative; display: grid; min-width: 0; justify-items: center; padding-inline: 6px; }
-.partner-logos li + li::before { position: absolute; inset-block-start: 50%; inset-inline-start: 0; width: 1px; height: min(57px, 68%); transform: translateY(-50%); background: var(--security-divider); content: ""; }
-.partner-logos img { width: min(100%, 180px); height: auto; }
-[data-theme="dark"] .partner-logos img { border-radius: 4px; background: #fff; }
+.security-logos li { position: relative; display: grid; min-width: 0; min-height: clamp(46px, 7vw, 100px); place-items: center; }
+.security-logos li + li::before { position: absolute; inset-block-start: 50%; inset-inline-start: calc(var(--security-logo-gap) / -2); width: 1px; height: min(57px, 68%); transform: translateY(-50%); background: var(--security-divider); content: ""; }
+.security-logos img { width: min(180px, calc(100% + var(--security-logo-gap) / 2)); max-width: none; height: auto; }
+.security-logos li:first-child img { width: min(100%, 154px); }
+.security-logos li:nth-child(2) img { width: min(100%, 76px); border-radius: 50%; }
+.security-logos li:nth-child(3) img { width: min(100%, 63px); }
+[data-theme="dark"] .security-logos li:nth-child(n + 4) img { border-radius: 4px; background: #fff; }
 
 .pilot, #resources, .stack {
   --blue: #1268b3;
@@ -889,8 +893,8 @@ ul, ol { padding: 0; list-style: none; }
 #resources { padding-block-start: clamp(62px, 5.9vw, 85px); }
 .resources-heading { margin-bottom: clamp(36px, 4.55vw, 65px); }
 .resources-heading h2 { font-size: clamp(1.95rem, 3.2vw, 2.625rem); letter-spacing: 0; line-height: 1.2; }
-.resources-heading > p:not(.eyebrow) { max-width: 100%; line-height: 28px; }
-.resources-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.3vw, 33px); margin-bottom: 62px; text-align: left; }
+.resources-heading > p:not(.eyebrow) { max-width: 100%; color: var(--ink); line-height: 28px; }
+.resources-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.3vw, 33px); margin-bottom: clamp(48px, 5.56vw, 80px); text-align: left; }
 .resources-grid article { display: flex; flex-direction: column; align-items: flex-start; }
 .resources-grid h3 { margin: 24px 0 9px; font-size: 1.3rem; }
 .resources-grid p { margin-bottom: 13px; font-size: .93rem; line-height: 1.4; }
@@ -1064,10 +1068,6 @@ dialog::backdrop { background: #081427b0; }
   .workflow .step-number { width: 25px; height: 25px; margin: 64px 0 0; justify-self: center; font-size: .72rem; }
   .workflow h3 { grid-column: 2; grid-row: 1; min-height: 0; margin-top: 8px; }
   .workflow p { grid-column: 2; grid-row: 2; margin-top: 6px; }
-  .partner-logos {
-    max-width: 620px;
-    margin-inline: auto;
-  }
 }
 @media (max-width: 700px) {
   .form-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -1103,7 +1103,7 @@ dialog::backdrop { background: #081427b0; }
   .workflow p { font-size: .83rem; }
   .security-row { grid-template-columns: var(--security-icon-size) minmax(0, 1fr); }
   .security-row .button { grid-column: 2; min-width: 0; margin-block-start: 0; justify-self: start; }
-  .partner-logos { margin-block-start: 34px; }
+  .security-logos { margin-block-start: 34px; }
   .pilot-grid { gap: 24px; }
   .check-list { margin-bottom: 25px; }
   .resources-grid { grid-template-columns: 1fr; margin-bottom: 28px; }

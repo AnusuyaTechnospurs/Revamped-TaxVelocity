@@ -20,7 +20,7 @@ export const rotatingStats: readonly HeroStat[] = [
 export const revisedMetrics: readonly Metric[] = [
   { value: "70%", label: "Reduction in document processing time" },
   { value: "99.8%", label: "OCR extraction accuracy" },
-  { value: "SOC 2", label: "Type II certified" },
+  { value: "SOC", label: "Type certified" },
   { value: "500+", label: "CPA & accounting firms served" }
 ];
 

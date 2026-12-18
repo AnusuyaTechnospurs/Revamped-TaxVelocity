@@ -38,7 +38,7 @@ const sampleRows = [
 
 function ReturnPreview() {
   return <figure className="return-preview" aria-label="Illustrative Form 1040 review workspace">
-    <figcaption><Icon href="/assets/icons/ui.svg#icon-menu" /><strong>Taxpayer: Michael Adams (2026)</strong><span className="return-draft">Draft</span><span className="return-autosaved">Auto-saved</span></figcaption>
+    <figcaption><Icon href="/assets/icons/ui.svg#icon-menu" /><strong>Taxpayer: Michael Adams (2027)</strong><span className="return-draft">Draft</span><span className="return-autosaved">Auto-saved</span></figcaption>
     <div className="return-shell">
       <div className="return-rail" aria-hidden="true">
         {["home", "document", "team", "chart", "settings"].map(icon => <Icon key={icon} href={`/assets/icons/ui.svg#icon-return-${icon}`} />)}

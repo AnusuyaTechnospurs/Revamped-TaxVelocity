@@ -11,7 +11,9 @@ export function Security({ logos }: { logos: readonly Logo[] }) {
           <div className="security-title"><p className="eyebrow">Security &amp; Data Protection</p><h2 id="security-heading">Enterprise-grade<br /> security for your tax data</h2></div>
           <Cta className="button" href="mailto:support@taxvelocity.ai?subject=Tax%20Velocity%20security">Explore Security</Cta>
         </div>
-        <ul className="partner-logos" role="list" aria-label="Partner and standards marks"><LogoTiles logos={logos} width={180} /></ul>
+        <ul className="security-logos" role="list" aria-label="Security and privacy marks">
+          <LogoTiles logos={logos} width={180} />
+        </ul>
       </div>
     </section>
   );

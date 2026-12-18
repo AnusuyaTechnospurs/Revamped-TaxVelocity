@@ -1,7 +1,9 @@
 import { ReviewCard } from "./cards";
-import type { ReviewPage } from "@/data/site";
+import { publishTestimonials, type ReviewPage } from "@/data/site";
 
 export function Testimonials({ pages }: { pages: readonly ReviewPage[] }) {
+  if (!publishTestimonials || pages.length === 0) return null;
+
   return (
     <section className="section" id="testimonials">
       <div className="wrap">

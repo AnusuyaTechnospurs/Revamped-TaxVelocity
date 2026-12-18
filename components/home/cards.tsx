@@ -24,7 +24,7 @@ export function ResourceCard({ item }: { item: Resource }) {
     <article>
       <img id={item.id} className="resource-media" src={item.image} alt={item.alt} width={377} height={282} loading="lazy" />
       <h3>{item.title}</h3><p>{item.description}</p>
-      <button type="button" className="text-button" data-media={item.id} aria-haspopup="dialog" aria-label={`View Screen for ${item.title}`}>View Screen <Icon href="/assets/icons/ui.svg#icon-arrow" /></button>
+      <button type="button" className="text-button" data-media={item.id} aria-haspopup="dialog" aria-label={`Learn more about ${item.title}`}>Learn more <Icon href="/assets/icons/ui.svg#icon-arrow" /></button>
     </article>
   );
 }

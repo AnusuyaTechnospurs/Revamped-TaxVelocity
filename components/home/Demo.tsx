@@ -6,8 +6,8 @@ export function Demo() {
       <div className="wrap">
         <div className="demo-card">
           <div>
-            <p className="eyebrow">Plan for the 2026 tax season</p>
-            <h2>See Whether Tax Velocity Fits Your 2026 Tax Workflow</h2>
+            <p className="eyebrow">Plan for the 2027 tax season</p>
+            <h2>See Whether Tax Velocity Fits Your 2027 Tax Workflow</h2>
             <p>Book a demo tailored to your return volume, current tax software, and workflow requirements.</p>
             <Cta className="button button-green" href="mailto:sales@taxvelocity.ai?subject=Tax%20Velocity%2020-minute%20demo">Book My 20-Minute Demo <Icon href="/assets/icons/ui.svg#icon-external" /></Cta>
             <small>No taxpayer documents required. Just a conversation about your workflow and requirements.</small>
