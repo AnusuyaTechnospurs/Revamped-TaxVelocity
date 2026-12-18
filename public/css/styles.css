@@ -1001,7 +1001,15 @@ ul, ol { padding: 0; list-style: none; }
 @media (min-width: 851px) {
   .footer-grid { grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)) minmax(0, 1.77fr); column-gap: 0; }
 }
-.footer-grid h2 { font-size: 1.875rem; letter-spacing: 0; }
+.footer-brand {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 8px 10px;
+  border-radius: 5px;
+  background: #fff;
+}
+.footer-brand img { width: 154px; height: auto; }
 .footer-grid h3 { font-size: 1rem; line-height: 24px; }
 .footer-grid p { color: #abbcd6; }
 .footer-grid p { max-width: 250px; margin-top: 24px; }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandLogo } from "./BrandLogo";
 import { Icon } from "./ui";
 import { HeaderInteractions } from "./HeaderInteractions";
 import { demoEmail, trialEmail } from "@/data/reference-content";
@@ -20,7 +21,7 @@ export function SiteHeader() {
   return <>
     <header className="site-header reference-header">
       <Link className="brand" href="/" aria-label="Tax Velocity, home">
-        <img src="/assets/images/TaxVelocity_Logo.png" alt="" width={195} height={60} loading="eager" fetchPriority="high" />
+        <BrandLogo priority />
       </Link>
       <button className="icon-button menu-toggle" type="button" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false">
         <Icon href="/assets/icons/ui.svg#icon-menu" />

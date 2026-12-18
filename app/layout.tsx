@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { brandLogoPath } from "@/components/BrandLogo";
 import { footerGroups } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Tax Velocity | AI-Powered Tax Preparation & Review",
-  description: "See how Tax Velocity brings automated tax preparation and professional review into one connected workflow."
+  description: "See how Tax Velocity brings automated tax preparation and professional review into one connected workflow.",
+  icons: { icon: { url: brandLogoPath, type: "image/svg+xml", sizes: "any" } },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
