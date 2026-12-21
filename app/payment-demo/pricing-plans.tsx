@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   billingCycles, enterpriseFeatures, formatPrice, plans,
@@ -12,46 +12,11 @@ const checkoutEndpoint = "/api/payment-demo/checkout";
 const salesEmail = "mailto:sales@taxvelocity.ai?subject=Tax%20Velocity%20Enterprise";
 const planIds = ["solo", "growth"] as const;
 
-export function CheckoutReturn() {
+export function CheckoutCancelled() {
   const params = useSearchParams();
-  const sessionId = params?.get("session_id");
-  const [result, setResult] = useState<{ id: string; message: string } | null>(null);
-
-  useEffect(() => {
-    if (!sessionId) return;
-    const controller = new AbortController();
-
-    async function verify(id: string) {
-      try {
-        const response = await fetch(checkoutEndpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "verify", sessionId: id }),
-          signal: controller.signal,
-        });
-        const data = await response.json();
-        const message = response.ok && data.paid === true
-          ? "Stripe confirmed your test payment."
-          : "Stripe hasn’t confirmed a test payment for this session.";
-        setResult({ id, message });
-      } catch {
-        if (!controller.signal.aborted) {
-          setResult({ id, message: "The test payment could not be verified. Refresh to try again." });
-        }
-      }
-    }
-
-    void verify(sessionId);
-    return () => controller.abort();
-  }, [sessionId]);
-
-  if (!sessionId && params?.get("checkout") !== "cancelled") return null;
-
-  return <p className={styles.notice} role="status">
-    {sessionId
-      ? (result?.id === sessionId ? result.message : "Verifying your test payment…")
-      : "Checkout was cancelled. Select a plan to try again."}
-  </p>;
+  return params?.get("checkout") === "cancelled"
+    ? <p className={styles.notice} role="status">Checkout was cancelled. Select a plan to try again.</p>
+    : null;
 }
 
 function FeatureList({ features, unavailable = [] }: {

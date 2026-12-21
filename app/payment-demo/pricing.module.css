@@ -90,6 +90,35 @@
 .actions .outline:hover { background: var(--soft-blue); text-decoration: none; }
 .actions .cta:disabled { opacity: .6; cursor: default; }
 
+.confirmation {
+  margin: 0 auto 28px;
+  max-width: 610px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--soft-blue);
+  text-align: center;
+}
+.confirmation h1 { color: var(--navy); font-size: 1.5rem; margin-bottom: 8px; }
+.confirmationActions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 16px; }
+.adminAccess { max-width: 370px; margin: 0 auto; display: grid; gap: 12px; }
+.adminAccess label { font-weight: 600; }
+.adminAccess input { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); padding: 10px 12px; }
+.backLink { display: inline-block; color: var(--accent); margin-top: 24px; }
+.adminControls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.adminControls > div { display: flex; gap: 8px; }
+.adminControls [aria-pressed] { padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.adminControls [aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.billingTable { overflow-x: auto; margin-bottom: 16px; border: 1px solid var(--line); border-radius: 12px; }
+.billingTable table { width: 100%; min-width: 620px; border-collapse: collapse; text-align: left; font-size: .875rem; }
+.billingTable caption { text-align: left; padding: 12px 16px; color: var(--navy); font-weight: 650; }
+.billingTable th, .billingTable td { padding: 12px 16px; vertical-align: top; border-top: 1px solid var(--line); }
+.billingTable th { background: var(--soft-blue); }
+.billingTable td small { display: block; color: var(--muted); }
+.billingTable a { color: var(--accent); }
+.billingStatus { text-transform: capitalize; }
+.billingEmpty { margin: 12px 16px 16px; }
+
 @media (max-width: 760px) {
   .grid { grid-template-columns: minmax(0, 440px); justify-content: center; }
 }

@@ -9,11 +9,14 @@
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit"
   },
-  "engines": { "node": ">=20.9.0" },
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "dependencies": {
     "next": "^16.0.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "stripe": "^23.4.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
