@@ -1009,9 +1009,6 @@ ul, ol { padding: 0; list-style: none; }
   display: block;
   width: fit-content;
   max-width: 100%;
-  padding: 8px 10px;
-  border-radius: 5px;
-  background: #fff;
 }
 .footer-brand img { width: 154px; height: auto; }
 .footer-grid h3 { font-size: 1rem; line-height: 24px; }
