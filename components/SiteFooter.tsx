@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { FooterGroup } from "@/data/site";
 import { demoEmail } from "@/data/reference-content";
-import { BrandLogo } from "./BrandLogo";
 
 const destinations: Record<string, string> = {
   "How It Works": "/#workflow",
@@ -16,7 +15,9 @@ export function SiteFooter({ groups }: { groups: readonly FooterGroup[] }) {
     <div className="wrap">
       <div className="footer-grid">
         <div>
-          <Link className="footer-brand" href="/" aria-label="Tax Velocity, home"><BrandLogo /></Link>
+          <Link className="footer-brand" href="/" aria-label="Tax Velocity, home">
+            <img src="/assets/images/tax-velocity-logo-white.png" alt="" width={692} height={176} loading="lazy" />
+          </Link>
           <p>A more efficient approach to tax preparation and review.</p>
         </div>
         {groups.map(group => <nav key={group.title} aria-label={group.label}>
