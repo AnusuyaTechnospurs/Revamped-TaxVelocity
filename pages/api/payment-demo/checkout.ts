@@ -1,19 +1,16 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import { plans } from "@/data/payment-demo";
+import { paymentDemoSource, plans } from "@/data/payment-demo";
+import type { CheckoutVerification } from "@/data/payment-demo-billing";
+import { billingEmail, confirmationMarker, hostedInvoiceUrl, stripeTestClient, stripeTestKey } from "@/server/payment-demo-stripe";
 
 const stripeSessions = "https://api.stripe.com/v1/checkout/sessions";
-const demoIdentifier = "tax_velocity_payment_demo";
 
 type StripeSession = {
   livemode?: boolean;
   url?: string | null;
-  status?: string;
-  payment_status?: string;
-  mode?: string;
-  metadata?: { source?: string };
 };
 
-type CheckoutResponse = { url: string } | { paid: boolean } | { error: string };
+type CheckoutResponse = { url: string } | CheckoutVerification | { error: string };
 
 function returnOrigin(request: NextApiRequest) {
   const provided = request.headers.origin;
@@ -35,9 +32,9 @@ function returnOrigin(request: NextApiRequest) {
   }
 }
 
-async function stripeRequest(key: string, path = "", body?: URLSearchParams) {
-  const response = await fetch(stripeSessions + path, {
-    method: body ? "POST" : "GET",
+async function createStripeSession(key: string, body: URLSearchParams) {
+  const response = await fetch(stripeSessions, {
+    method: "POST",
     headers: { Authorization: `Bearer ${key}` },
     body,
     signal: AbortSignal.timeout(15_000),
@@ -68,18 +65,27 @@ export default async function checkout(request: NextApiRequest, response: NextAp
     return response.status(400).json({ error: "Select a valid plan and billing cycle." });
   }
 
-  const key = process.env.STRIPE_SECRET_KEY?.trim();
-  if (!key || !/^(sk|rk)_test_/.test(key)) {
+  const key = stripeTestKey();
+  if (!key) {
     return response.status(503).json({ error: "Add a Stripe test secret key to enable checkout." });
   }
 
   try {
     if (action === "verify") {
-      const session = await stripeRequest(key, `/${sessionId}`);
+      const session = await stripeTestClient(key).checkout.sessions.retrieve(sessionId, { expand: ["invoice"] });
       const paid = session.livemode === false && session.mode === "subscription"
-        && session.metadata?.source === demoIdentifier && session.status === "complete"
+        && session.metadata?.source === paymentDemoSource && session.status === "complete"
         && session.payment_status === "paid";
-      return response.status(200).json({ paid });
+      if (!paid) return response.status(200).json({ paid: false });
+
+      const invoice = session.invoice;
+      const paidInvoice = invoice && typeof invoice !== "string" && invoice.livemode === false && invoice.status === "paid"
+        ? invoice : null;
+      let email: Extract<CheckoutVerification, { paid: true }>["email"] = "pending";
+      if (paidInvoice?.metadata?.[confirmationMarker] === "accepted") email = "sent";
+      else if (process.env.PAYMENT_DEMO_EMAIL_ENABLED !== "true") email = "disabled";
+      else if (paidInvoice && !billingEmail(paidInvoice.customer_email)) email = "missing_recipient";
+      return response.status(200).json({ paid: true, invoiceUrl: hostedInvoiceUrl(paidInvoice?.hosted_invoice_url), email });
     }
 
     const selectedPlan = plan === "solo" ? plans.solo : plans.growth;
@@ -94,11 +100,14 @@ export default async function checkout(request: NextApiRequest, response: NextAp
       "line_items[0][price_data][unit_amount]": String(amount * 100),
       "line_items[0][price_data][product_data][name]": `Tax Velocity ${selectedPlan.name} Demo`,
       "line_items[0][price_data][recurring][interval]": isAnnual ? "year" : "month",
-      "metadata[source]": demoIdentifier,
-      success_url: `${checkoutPage}?session_id={CHECKOUT_SESSION_ID}`,
+      "metadata[source]": paymentDemoSource,
+      "subscription_data[metadata][source]": paymentDemoSource,
+      "subscription_data[metadata][plan]": plan,
+      "subscription_data[metadata][cycle]": cycle,
+      success_url: `${checkoutPage}/confirmation?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${checkoutPage}?checkout=cancelled`,
     });
-    const session = await stripeRequest(key, "", parameters);
+    const session = await createStripeSession(key, parameters);
     if (session.livemode !== false || !session.url?.startsWith("https://checkout.stripe.com/")) {
       return response.status(502).json({ error: "Stripe did not return a test Checkout URL." });
     }

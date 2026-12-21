@@ -1,5 +1,6 @@
 export const billingCycles = ["monthly", "annual"] as const;
 export type BillingCycle = (typeof billingCycles)[number];
+export const paymentDemoSource = "tax_velocity_payment_demo";
 
 export const plans = {
   solo: {

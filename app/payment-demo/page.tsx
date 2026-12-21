@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { CheckoutReturn, PricingPlans } from "./pricing-plans";
+import { CheckoutCancelled, PricingPlans } from "./pricing-plans";
 import styles from "./pricing.module.css";
 
 export const metadata: Metadata = {
@@ -17,7 +17,7 @@ export default function PaymentDemoPage() {
           <p>Try Stripe Checkout with a test card. No real charges.</p>
         </header>
         <Suspense>
-          <CheckoutReturn />
+          <CheckoutCancelled />
         </Suspense>
         <PricingPlans staticExport={process.env.STATIC_DEMO_BUILD === "true"} />
       </div>
