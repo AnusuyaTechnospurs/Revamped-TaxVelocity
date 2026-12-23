@@ -21,7 +21,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {/* eslint-disable-next-line @next/next/no-css-tags -- Style the PDF revisions after the base stylesheet. */}
         <link rel="stylesheet" href="/css/revision.css" precedence="revision" />
       </head>
-      <body>
+      {/* Extensions such as ColorZilla can add attributes to body before React hydrates. */}
+      <body suppressHydrationWarning>
         <a className="skip-link" href="#main">Skip to content</a>
         <SiteHeader />
         {children}
