@@ -1,7 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { paymentDemoSource, plans } from "@/data/payment-demo";
 import type { CheckoutVerification } from "@/data/payment-demo-billing";
-import { billingEmail, confirmationMarker, hostedInvoiceUrl, stripeTestClient, stripeTestKey } from "@/server/payment-demo-stripe";
+import { billingEmail, confirmationMarker, hostedInvoiceUrl, stripeCheckoutOrigin, stripeTestClient, stripeTestKey } from "@/server/payment-demo-stripe";
 
 const stripeSessions = "https://api.stripe.com/v1/checkout/sessions";
 
@@ -11,26 +11,6 @@ type StripeSession = {
 };
 
 type CheckoutResponse = { url: string } | CheckoutVerification | { error: string };
-
-function returnOrigin(request: NextApiRequest) {
-  const provided = request.headers.origin;
-  if (!provided) return null;
-
-  try {
-    const candidate = new URL(provided);
-    const configured = process.env.PAYMENT_DEMO_ORIGIN;
-    if (configured) {
-      const trustedOrigin = new URL(configured).origin;
-      return candidate.origin === trustedOrigin ? trustedOrigin : null;
-    }
-    const isLocal = candidate.hostname === "127.0.0.1" || candidate.hostname === "localhost";
-    return isLocal && candidate.protocol === "http:" && candidate.host === request.headers.host
-      ? candidate.origin
-      : null;
-  } catch {
-    return null;
-  }
-}
 
 async function createStripeSession(key: string, body: URLSearchParams) {
   const response = await fetch(stripeSessions, {
@@ -53,7 +33,7 @@ export default async function checkout(request: NextApiRequest, response: NextAp
     return response.status(405).json({ error: "Use POST for test checkout." });
   }
 
-  const origin = returnOrigin(request);
+  const origin = stripeCheckoutOrigin(request.headers);
   if (!origin) return response.status(403).json({ error: "Checkout is unavailable from this origin." });
 
   const { action, plan, cycle, sessionId } = request.body ?? {};
